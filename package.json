@@ -1,0 +1,70 @@
+{
+  "name": "oclifcli",
+  "version": "1.0.0",
+  "description": "Production-ready oclif CLI template with TypeScript ESM, Zod, and Vitest",
+  "type": "module",
+  "bin": {
+    "oclifcli": "./bin/run.js"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "oclif.manifest.json"
+  ],
+  "oclif": {
+    "bin": "oclifcli",
+    "dirname": "oclifcli",
+    "commands": "./dist/commands",
+    "topicSeparator": " "
+  },
+  "scripts": {
+    "dev": "tsx bin/dev.js",
+    "build": "tsc -p tsconfig.json && npx oclif manifest",
+    "start": "node ./bin/run.js",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,js,mjs,cjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@oclif/core": "^5.1.17",
+    "@oclif/plugin-help": "^7.0.12",
+    "dotenv": "^18.0.10",
+    "picocolors": "^1.1.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@oclif/test": "^5.0.3",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "oclif": "^6.0.19",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}
